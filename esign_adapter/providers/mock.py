@@ -121,6 +121,8 @@ class MockEsignProvider:
                 ))
         log_event("mock_flow_created", "mock flow created", flow_id=flow_id,
                   payload={"signers": len(signers), "fields": len(sign_fields),
+                           "signer_mobiles": [s.mobile for s in signers],
+                           "signer_id_numbers": [s.id_number for s in signers],
                            "expire_at": expire.isoformat() if expire else None})
         return CreateFlowResult(flow_id=flow_id, status=EsignFlowStatus.SENT)
 
@@ -398,6 +400,3 @@ class _CallbackClientFactory:
 
     def __call__(self) -> httpx.Client:
         return httpx.Client(transport=httpx.MockTransport(self._lander.handle))
-
-
-__all__ = ["MockEsignProvider", "ADVANCE_STEPS", "CallbackLander"]

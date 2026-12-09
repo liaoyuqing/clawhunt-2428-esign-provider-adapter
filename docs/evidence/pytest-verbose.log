@@ -63,4 +63,4 @@ tests/test_transport_retry.py::test_status_mapping[504-ESIGN_UNAVAILABLE] PASSED
 tests/test_transport_retry.py::test_auth_failure_is_not_retried PASSED   [ 98%]
 tests/test_transport_retry.py::test_bad_request_is_not_retried PASSED    [100%]
 
-============================= 54 passed in 0.68s ==============================
+============================= 54 passed in 0.82s ==============================

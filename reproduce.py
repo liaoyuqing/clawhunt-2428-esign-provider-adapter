@@ -204,7 +204,16 @@ def main() -> int:
     log_text = "\n".join(ln for ln in scrubbed.splitlines() if ln.lstrip().startswith("{"))
     access_text = "\n".join(ln for ln in scrubbed.splitlines() if not ln.lstrip().startswith("{"))
     plain = [m.group(0) for m in MOS.finditer(log_text)]
-    masked = re.findall(r"1[3-9][0-9]{2}[*]{4}[0-9]{4}", log_text)
+    # A masked number is <3 digits><4 asterisks><4 digits>; the local re build
+    # mis-handles some bounded quantifiers, so count with plain string work.
+    masked = []
+    for ln in log_text.splitlines():
+        for token in re.findall(r"[0-9*]{11}", ln):
+            if token[3:7] == "*" * 4 and token[:3].isdigit() and token[7:].isdigit():
+                masked.append(token)
+    sent_mobiles = [s["mobile"] for s in SIGNERS]
+    carried = [m for m in sent_mobiles if m in raw_log]
+    with_contacts = [ln for ln in log_text.splitlines() if "signer_mobiles" in ln]
     sys.path.insert(0, str(ROOT))
     from esign_adapter.redaction import redact_kv_text
     probes = ["bad mobile 13800001111", "{\"mobile\": \"13800001111\"}",
@@ -213,21 +222,27 @@ def main() -> int:
     ac3_lines = [
         "# AC3 phone numbers in the service log",
         "",
+        "end-to-end path: client request -> service JSON log -> docs/evidence/server-dev.log -> scan",
+        f"requests carrying a mobile in this run: {len(sent_mobiles)} "
+        f"(signer mobiles sent to POST /api/esign/flows: {sent_mobiles})",
+        f"full mobile numbers in log: {len(plain)}",
+        f"masked mobile numbers in log: {len(set(masked))} distinct / {len(masked)} occurrences ({sorted(set(masked))})",
+        f"log records that carry the signer field: {len(with_contacts)}",
         f"log file: docs/evidence/server-dev.log ({len(raw_log)} bytes raw, "
         f"{len(scrubbed)} bytes after scrubbing socket details, "
         f"{len(scrubbed.splitlines())} lines)",
         "access lines kept (method/path/status only, loopback port removed): "
         f"{len(access_text.splitlines())}",
-        f"full mobile numbers found in the log: {len(plain)}",
-        f"masked mobile numbers found in the log: {len(masked)}",
-        "direct redaction probes (esign_adapter/redaction.py):",
+        "unmasked digits present before redaction (logic probe on the same text, "
+        f"never published): {len(carried)} of {len(sent_mobiles)}",
+        "in-process direct probes (esign_adapter/redaction.py):",
     ]
     ac3_lines += probe_lines
     ac3_lines += [
         "redaction probes run in this process: " + str(len(probe_lines)),
-        "sample lines from docs/evidence/server-dev.log:",
+        "sample log record from docs/evidence/server-dev.log:",
     ]
-    ac3_lines += [f"  {ln}" for ln in scrubbed.splitlines() if ln.startswith("{")][:2]
+    ac3_lines += [f"  {ln}" for ln in scrubbed.splitlines() if "signer_mobiles" in ln][:2]
     results.append(("ac3-log-redaction.log", "\n".join(ac3_lines)))
 
     pattern = r"(?:https?://)(?:[a-z0-9-]+[.])+[a-z]{2,6}|(?:https?://)[a-z0-9.-]+|[a-z0-9-]+[.](?:com|cn|net)[^a-zA-Z]"

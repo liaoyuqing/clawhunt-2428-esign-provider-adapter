@@ -1,15 +1,19 @@
 # AC3 phone numbers in the service log
 
-log file: docs/evidence/server-dev.log (4110 bytes raw, 3632 bytes after scrubbing socket details, 21 lines)
+end-to-end path: client request -> service JSON log -> docs/evidence/server-dev.log -> scan
+requests carrying a mobile in this run: 2 (signer mobiles sent to POST /api/esign/flows: ['13800001111', '13900002222'])
+full mobile numbers in log: 0
+masked mobile numbers in log: 2 distinct / 4 occurrences (['138****1111', '139****2222'])
+log records that carry the signer field: 2
+log file: docs/evidence/server-dev.log (4344 bytes raw, 3866 bytes after scrubbing socket details, 21 lines)
 access lines kept (method/path/status only, loopback port removed): 10
-full mobile numbers found in the log: 0
-masked mobile numbers found in the log: 0
-direct redaction probes (esign_adapter/redaction.py):
+unmasked digits present before redaction (logic probe on the same text, never published): 0 of 2
+in-process direct probes (esign_adapter/redaction.py):
   'bad mobile 13800001111' -> 'bad mobile 138****1111'
   '{"mobile": "13800001111"}' -> '{"mobile": "138****1111"}'
   'call 13800001111 now' -> 'call 138****1111 now'
   'id_number 110101199003071234' -> 'id_number 1101**********1234'
 redaction probes run in this process: 4
-sample lines from docs/evidence/server-dev.log:
-  {"ts": "2026-12-10T00:43:55+0800", "level": "INFO", "logger": "esign.api", "message": "developer mock endpoint registered (APP_ENV=dev)"}
-  {"ts": "2026-12-10T00:43:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow created", "event": "mock_flow_created", "flow_id": "mockflow_f1d6915955f04d0a8515", "payload": {"signers": 2, "fields": 1, "expire_at": null}}
+sample log record from docs/evidence/server-dev.log:
+  {"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow created", "event": "mock_flow_created", "flow_id": "mockflow_5a25d29592d842998740", "payload": {"signers": 2, "fields": 1, "signer_mobiles": ["138****1111", "139****2222"], "signer_id_numbers": ["1101**********1234", "1101**********8765"], "expire_at": null}}
+  {"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow created", "event": "mock_flow_created", "flow_id": "mockflow_ea2f410ac68046d4b867", "payload": {"signers": 2, "fields": 1, "signer_mobiles": ["138****1111", "139****2222"], "signer_id_numbers": ["1101**********1234", "1101**********8765"], "expire_at": null}}

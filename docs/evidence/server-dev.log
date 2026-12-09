@@ -1,21 +1,21 @@
-{"ts": "2026-12-10T00:43:55+0800", "level": "INFO", "logger": "esign.api", "message": "developer mock endpoint registered (APP_ENV=dev)"}
+{"ts": "2026-12-10T02:19:54+0800", "level": "INFO", "logger": "esign.api", "message": "developer mock endpoint registered (APP_ENV=dev)"}
 "GET /api/esign/health HTTP/1.1" -> 200
-{"ts": "2026-12-10T00:43:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow created", "event": "mock_flow_created", "flow_id": "mockflow_f1d6915955f04d0a8515", "payload": {"signers": 2, "fields": 1, "expire_at": null}}
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow created", "event": "mock_flow_created", "flow_id": "mockflow_5a25d29592d842998740", "payload": {"signers": 2, "fields": 1, "signer_mobiles": ["138****1111", "139****2222"], "signer_id_numbers": ["1101**********1234", "1101**********8765"], "expire_at": null}}
 "POST /api/esign/flows HTTP/1.1" -> 200
-{"ts": "2026-12-10T00:43:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow created", "event": "mock_flow_created", "flow_id": "mockflow_38be696660dd42d082a1", "payload": {"signers": 2, "fields": 1, "expire_at": null}}
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow created", "event": "mock_flow_created", "flow_id": "mockflow_ea2f410ac68046d4b867", "payload": {"signers": 2, "fields": 1, "signer_mobiles": ["138****1111", "139****2222"], "signer_id_numbers": ["1101**********1234", "1101**********8765"], "expire_at": null}}
 "POST /api/esign/flows HTTP/1.1" -> 200
-{"ts": "2026-12-10T00:43:55+0800", "level": "INFO", "logger": "esign", "message": "callback verified", "event": "callback_received", "flow_id": "mockflow_38be696660dd42d082a1", "signer_id": "s1", "payload": {"event_id": "evt_22494a57daed4935abefce61", "type": "signer_viewed", "duplicate": false}}
-{"ts": "2026-12-10T00:43:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow advanced", "event": "mock_flow_advanced", "flow_id": "mockflow_38be696660dd42d082a1", "status": "in_progress", "payload": {"step": "view", "events": ["signer_viewed"], "callbacks": [200]}}
-"POST /api/dev/esign/mock/mockflow_38be696660dd42d082a1/advance HTTP/1.1" -> 200
-{"ts": "2026-12-10T00:43:56+0800", "level": "INFO", "logger": "esign", "message": "callback verified", "event": "callback_received", "flow_id": "mockflow_38be696660dd42d082a1", "signer_id": "s1", "payload": {"event_id": "evt_6e9cfe80d3624ae19cbb3c6b", "type": "signer_signed", "duplicate": false}}
-{"ts": "2026-12-10T00:43:56+0800", "level": "INFO", "logger": "esign", "message": "mock flow advanced", "event": "mock_flow_advanced", "flow_id": "mockflow_38be696660dd42d082a1", "status": "in_progress", "payload": {"step": "sign", "events": ["signer_signed"], "callbacks": [200]}}
-"POST /api/dev/esign/mock/mockflow_38be696660dd42d082a1/advance HTTP/1.1" -> 200
-{"ts": "2026-12-10T00:43:56+0800", "level": "INFO", "logger": "esign", "message": "callback verified", "event": "callback_received", "flow_id": "mockflow_38be696660dd42d082a1", "signer_id": "s2", "payload": {"event_id": "evt_3c58773cca62499b86f53d09", "type": "signer_signed", "duplicate": false}}
-{"ts": "2026-12-10T00:43:56+0800", "level": "INFO", "logger": "esign", "message": "callback verified", "event": "callback_received", "flow_id": "mockflow_38be696660dd42d082a1", "signer_id": null, "payload": {"event_id": "evt_90031d0ecc564c01814c6671", "type": "flow_completed", "duplicate": false}}
-{"ts": "2026-12-10T00:43:56+0800", "level": "INFO", "logger": "esign", "message": "mock flow advanced", "event": "mock_flow_advanced", "flow_id": "mockflow_38be696660dd42d082a1", "status": "completed", "payload": {"step": "sign", "events": ["signer_signed", "flow_completed"], "callbacks": [200, 200]}}
-"POST /api/dev/esign/mock/mockflow_38be696660dd42d082a1/advance HTTP/1.1" -> 200
-"GET /api/esign/flows/mockflow_38be696660dd42d082a1 HTTP/1.1" -> 200
-{"ts": "2026-12-10T00:43:56+0800", "level": "INFO", "logger": "esign", "message": "signed file for flow mockflow_38be696660dd42d082a1 served", "event": "signed_file_downloaded", "flow_id": "mockflow_38be696660dd42d082a1", "payload": {"sha256_prefix": "483ec8a56c4edf45", "size": 181}}
-"GET /api/esign/flows/mockflow_38be696660dd42d082a1/signed-file HTTP/1.1" -> 200
-"GET /api/dev/esign/mock/mockflow_38be696660dd42d082a1/callbacks HTTP/1.1" -> 200
-"GET /api/dev/esign/mock/mockflow_f1d6915955f04d0a8515/callbacks HTTP/1.1" -> 200
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "callback verified", "event": "callback_received", "flow_id": "mockflow_ea2f410ac68046d4b867", "signer_id": "s1", "payload": {"event_id": "evt_0dfe9b66f3554df19d9ed3c1", "type": "signer_viewed", "duplicate": false}}
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow advanced", "event": "mock_flow_advanced", "flow_id": "mockflow_ea2f410ac68046d4b867", "status": "in_progress", "payload": {"step": "view", "events": ["signer_viewed"], "callbacks": [200]}}
+"POST /api/dev/esign/mock/mockflow_ea2f410ac68046d4b867/advance HTTP/1.1" -> 200
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "callback verified", "event": "callback_received", "flow_id": "mockflow_ea2f410ac68046d4b867", "signer_id": "s1", "payload": {"event_id": "evt_dd274cfbaef4458e875c5d2d", "type": "signer_signed", "duplicate": false}}
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow advanced", "event": "mock_flow_advanced", "flow_id": "mockflow_ea2f410ac68046d4b867", "status": "in_progress", "payload": {"step": "sign", "events": ["signer_signed"], "callbacks": [200]}}
+"POST /api/dev/esign/mock/mockflow_ea2f410ac68046d4b867/advance HTTP/1.1" -> 200
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "callback verified", "event": "callback_received", "flow_id": "mockflow_ea2f410ac68046d4b867", "signer_id": "s2", "payload": {"event_id": "evt_6d2a21d5b28b41e8897dc772", "type": "signer_signed", "duplicate": false}}
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "callback verified", "event": "callback_received", "flow_id": "mockflow_ea2f410ac68046d4b867", "signer_id": null, "payload": {"event_id": "evt_19f446f0dcb04fa0be039e23", "type": "flow_completed", "duplicate": false}}
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow advanced", "event": "mock_flow_advanced", "flow_id": "mockflow_ea2f410ac68046d4b867", "status": "completed", "payload": {"step": "sign", "events": ["signer_signed", "flow_completed"], "callbacks": [200, 200]}}
+"POST /api/dev/esign/mock/mockflow_ea2f410ac68046d4b867/advance HTTP/1.1" -> 200
+"GET /api/esign/flows/mockflow_ea2f410ac68046d4b867 HTTP/1.1" -> 200
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign", "message": "signed file for flow mockflow_ea2f410ac68046d4b867 served", "event": "signed_file_downloaded", "flow_id": "mockflow_ea2f410ac68046d4b867", "payload": {"sha256_prefix": "59243fbfec64f066", "size": 181}}
+"GET /api/esign/flows/mockflow_ea2f410ac68046d4b867/signed-file HTTP/1.1" -> 200
+"GET /api/dev/esign/mock/mockflow_ea2f410ac68046d4b867/callbacks HTTP/1.1" -> 200
+"GET /api/dev/esign/mock/mockflow_5a25d29592d842998740/callbacks HTTP/1.1" -> 200

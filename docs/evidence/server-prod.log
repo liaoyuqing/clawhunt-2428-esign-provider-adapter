@@ -1,7 +1,7 @@
-{"ts": "2026-12-10T00:43:57+0800", "level": "INFO", "logger": "esign.api", "message": "developer mock endpoint NOT registered (APP_ENV=prod, provider=MockEsignProvider)"}
+{"ts": "2026-12-10T02:19:55+0800", "level": "INFO", "logger": "esign.api", "message": "developer mock endpoint NOT registered (APP_ENV=prod, provider=MockEsignProvider)"}
 "GET /api/esign/health HTTP/1.1" -> 200
-{"ts": "2026-12-10T00:43:57+0800", "level": "INFO", "logger": "esign", "message": "mock flow created", "event": "mock_flow_created", "flow_id": "mockflow_ba4f7d939c2c417aaf36", "payload": {"signers": 2, "fields": 1, "expire_at": null}}
+{"ts": "2026-12-10T02:19:56+0800", "level": "INFO", "logger": "esign", "message": "mock flow created", "event": "mock_flow_created", "flow_id": "mockflow_1ad1b684c7c349f3b7ce", "payload": {"signers": 2, "fields": 1, "signer_mobiles": ["138****1111", "139****2222"], "signer_id_numbers": ["1101**********1234", "1101**********8765"], "expire_at": null}}
 "POST /api/esign/flows HTTP/1.1" -> 200
-"POST /api/dev/esign/mock/mockflow_ba4f7d939c2c417aaf36/advance HTTP/1.1" -> 404
-"GET /api/dev/esign/mock/mockflow_ba4f7d939c2c417aaf36/callbacks HTTP/1.1" -> 404
+"POST /api/dev/esign/mock/mockflow_1ad1b684c7c349f3b7ce/advance HTTP/1.1" -> 404
+"GET /api/dev/esign/mock/mockflow_1ad1b684c7c349f3b7ce/callbacks HTTP/1.1" -> 404
 "GET /api/esign/health HTTP/1.1" -> 200

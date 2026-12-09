@@ -1,11 +1,11 @@
 # AC1 mock flow: create -> view -> sign -> complete -> download
 
-create  -> 200 flow_id=mockflow_5e172877d19645d4851a status=sent
+create  -> 200 flow_id=mockflow_0de2d389675b4376a9e7 status=sent
 advance view  s1 -> 200 flow_status=in_progress events=['signer_viewed']
 advance sign  s1 -> 200 flow_status=in_progress events=['signer_signed']
 advance sign  s2 -> 200 flow_status=completed events=['signer_signed', 'flow_completed']
 get_flow -> 200 status=completed signers=['signed', 'signed']
-download -> 200 content_type=text/plain; charset=utf-8 sha256_prefix=a02a348b4c30a6de bytes=181
+download -> 200 content_type=text/plain; charset=utf-8 sha256_prefix=e7d8569e36877037 bytes=181
 download contains flow id: True
 callbacks -> 200 count=4 types=['signer_viewed', 'signer_signed', 'signer_signed', 'flow_completed'] status_codes=[200, 200, 200, 200]
 

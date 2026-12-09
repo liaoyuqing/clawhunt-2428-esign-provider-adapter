@@ -1,6 +1,6 @@
 # AC2 dev endpoint must not exist when APP_ENV=prod
 
-seed flow created with APP_ENV=prod -> flow_id=mockflow_8b506b3bab0844eda372
+seed flow created with APP_ENV=prod -> flow_id=mockflow_5a8b293c5cad4a508ef8
 POST /api/dev/esign/mock/<flow_id>/advance -> 404 body={'detail': 'Not Found'}
 GET /api/dev/esign/mock/<flow_id>/callbacks -> 404
 GET /api/esign/health -> 200
