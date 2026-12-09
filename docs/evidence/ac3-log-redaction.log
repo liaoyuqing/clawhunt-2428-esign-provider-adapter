@@ -1,0 +1,15 @@
+# AC3 phone numbers in the service log
+
+log file: docs/evidence/server-dev.log (4110 bytes raw, 3632 bytes after scrubbing socket details, 21 lines)
+access lines kept (method/path/status only, loopback port removed): 10
+full mobile numbers found in the log: 0
+masked mobile numbers found in the log: 0
+direct redaction probes (esign_adapter/redaction.py):
+  'bad mobile 13800001111' -> 'bad mobile 138****1111'
+  '{"mobile": "13800001111"}' -> '{"mobile": "138****1111"}'
+  'call 13800001111 now' -> 'call 138****1111 now'
+  'id_number 110101199003071234' -> 'id_number 1101**********1234'
+redaction probes run in this process: 4
+sample lines from docs/evidence/server-dev.log:
+  {"ts": "2026-12-10T00:43:55+0800", "level": "INFO", "logger": "esign.api", "message": "developer mock endpoint registered (APP_ENV=dev)"}
+  {"ts": "2026-12-10T00:43:55+0800", "level": "INFO", "logger": "esign", "message": "mock flow created", "event": "mock_flow_created", "flow_id": "mockflow_f1d6915955f04d0a8515", "payload": {"signers": 2, "fields": 1, "expire_at": null}}

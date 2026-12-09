@@ -1,0 +1,10 @@
+server_version: 16.16
+engine: postgresql / driver psycopg3
+alembic upgrade head -> rc=0 | INFO  [alembic.runtime.migration] Running upgrade  -> d8f235628d60, Initial esign schema: flow, signer, event, sign field.
+alembic check -> rc=0 | INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+esign tables: esign_event, esign_flow, esign_sign_field, esign_signer
+esign_flow columns: flow_id, provider, file_key, callback_url, expire_at, status, cancelled_reason, signed_file_key, id, org_id, site_id, created_at, created_by, updated_at, deleted_at
+insert+select roundtrip: pgcheck_163852155183 org=org-demo site=site-demo by=tester created_at_set=True
+signer rows cascaded: 1
+alembic downgrade base -> rc=0 | INFO  [alembic.runtime.migration] Running downgrade d8f235628d60 -> , Initial esign schema: flow, signer, event, sign field.
+esign tables after downgrade: [] (dropped)

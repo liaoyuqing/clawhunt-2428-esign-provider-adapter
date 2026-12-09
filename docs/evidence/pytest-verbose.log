@@ -1,0 +1,66 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.27', 'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'timeout': '2.3.1', 'xdist': '3.6.1', 'schemathesis': '4.35.0', 'Faker': '40.69.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: E:\AI接单\Clawhunt\delivery\work\2428
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.3.1, xdist-3.6.1, schemathesis-4.35.0, Faker-40.69.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 54 items
+
+tests/test_callback_security.py::test_valid_signature_returns_normalised_event PASSED [  1%]
+tests/test_callback_security.py::test_tampered_body_is_rejected PASSED   [  3%]
+tests/test_callback_security.py::test_wrong_secret_is_rejected PASSED    [  5%]
+tests/test_callback_security.py::test_stale_timestamp_is_rejected_as_replay PASSED [  7%]
+tests/test_callback_security.py::test_missing_headers_are_rejected PASSED [  9%]
+tests/test_callback_security.py::test_signature_is_hmac_sha256_hex PASSED [ 11%]
+tests/test_callback_security.py::test_replay_guard_detects_repeats PASSED [ 12%]
+tests/test_callback_security.py::test_callback_api_rejects_forgery PASSED [ 14%]
+tests/test_config_and_domain.py::test_no_url_literal_in_adapter_package PASSED [ 16%]
+tests/test_config_and_domain.py::test_no_vendor_domain_anywhere_in_package PASSED [ 18%]
+tests/test_config_and_domain.py::test_settings_come_from_environment PASSED [ 20%]
+tests/test_config_and_domain.py::test_missing_base_url_for_remote_provider_fails_fast PASSED [ 22%]
+tests/test_config_and_domain.py::test_mock_provider_selected_by_default PASSED [ 24%]
+tests/test_config_and_domain.py::test_api_env_files_do_not_hardcode_hosts PASSED [ 25%]
+tests/test_contract.py::test_protocol_declares_the_six_methods PASSED    [ 27%]
+tests/test_contract.py::test_mock_and_http_provider_expose_every_method PASSED [ 29%]
+tests/test_contract.py::test_method_signatures_match_the_requirement PASSED [ 31%]
+tests/test_contract.py::test_mock_is_a_protocol_instance PASSED          [ 33%]
+tests/test_contract_stub.py::test_stub_satisfies_protocol_and_exposes_six_methods PASSED [ 35%]
+tests/test_contract_stub.py::test_swapping_providers_keeps_call_sites_unchanged PASSED [ 37%]
+tests/test_dev_endpoint.py::test_dev_env_registers_the_endpoint PASSED   [ 38%]
+tests/test_dev_endpoint.py::test_prod_env_returns_404[prod] PASSED       [ 40%]
+tests/test_dev_endpoint.py::test_prod_env_returns_404[staging] PASSED    [ 42%]
+tests/test_dev_endpoint.py::test_prod_env_returns_404[Production] PASSED [ 44%]
+tests/test_dev_endpoint.py::test_dev_advance_full_cycle_through_http PASSED [ 46%]
+tests/test_dev_endpoint.py::test_unknown_step_is_bad_request_in_dev PASSED [ 48%]
+tests/test_flow_e2e.py::test_full_flow_steps PASSED                      [ 50%]
+tests/test_flow_e2e.py::test_callback_headers_carry_a_valid_signature PASSED [ 51%]
+tests/test_flow_e2e.py::test_download_before_completion_is_rejected PASSED [ 53%]
+tests/test_flow_e2e.py::test_cancel_and_urge PASSED                      [ 55%]
+tests/test_flow_e2e.py::test_flow_expires_by_time PASSED                 [ 57%]
+tests/test_flow_e2e.py::test_unknown_flow_is_bad_request PASSED          [ 59%]
+tests/test_flow_e2e.py::test_get_flow_json_shape PASSED                  [ 61%]
+tests/test_log_redaction.py::test_mask_helpers PASSED                    [ 62%]
+tests/test_log_redaction.py::test_formatter_redacts_message_and_extra PASSED [ 64%]
+tests/test_log_redaction.py::test_exception_text_is_redacted PASSED      [ 66%]
+tests/test_log_redaction.py::test_provider_request_logs_are_redacted PASSED [ 68%]
+tests/test_log_redaction.py::test_api_flow_logs_never_contain_mobile PASSED [ 70%]
+tests/test_transport_retry.py::test_timeout_is_ten_seconds PASSED        [ 72%]
+tests/test_transport_retry.py::test_query_call_retries_three_times_then_succeeds PASSED [ 74%]
+tests/test_transport_retry.py::test_query_call_gives_up_after_three_attempts PASSED [ 75%]
+tests/test_transport_retry.py::test_timeout_exception_is_retried_for_query PASSED [ 77%]
+tests/test_transport_retry.py::test_write_calls_are_never_retried PASSED [ 79%]
+tests/test_transport_retry.py::test_status_mapping[400-ESIGN_BAD_REQUEST] PASSED [ 81%]
+tests/test_transport_retry.py::test_status_mapping[404-ESIGN_BAD_REQUEST] PASSED [ 83%]
+tests/test_transport_retry.py::test_status_mapping[409-ESIGN_BAD_REQUEST] PASSED [ 85%]
+tests/test_transport_retry.py::test_status_mapping[422-ESIGN_BAD_REQUEST] PASSED [ 87%]
+tests/test_transport_retry.py::test_status_mapping[401-ESIGN_AUTH_FAILED] PASSED [ 88%]
+tests/test_transport_retry.py::test_status_mapping[403-ESIGN_AUTH_FAILED] PASSED [ 90%]
+tests/test_transport_retry.py::test_status_mapping[500-ESIGN_UNAVAILABLE] PASSED [ 92%]
+tests/test_transport_retry.py::test_status_mapping[503-ESIGN_UNAVAILABLE] PASSED [ 94%]
+tests/test_transport_retry.py::test_status_mapping[504-ESIGN_UNAVAILABLE] PASSED [ 96%]
+tests/test_transport_retry.py::test_auth_failure_is_not_retried PASSED   [ 98%]
+tests/test_transport_retry.py::test_bad_request_is_not_retried PASSED    [100%]
+
+============================= 54 passed in 0.82s ==============================

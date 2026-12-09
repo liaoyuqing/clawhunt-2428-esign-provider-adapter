@@ -1,0 +1,6 @@
+Single-database migration environment for the esign_adapter schema.
+
+The connection URL is read from the DATABASE_URL environment variable by
+migrations/env.py; nothing secret is stored in alembic.ini.
+
+    DATABASE_URL=... alembic upgrade head

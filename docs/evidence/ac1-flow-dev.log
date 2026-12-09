@@ -1,0 +1,12 @@
+# AC1 mock flow: create -> view -> sign -> complete -> download
+
+create  -> 200 flow_id=mockflow_169f1511f40d499fb83d status=sent
+advance view  s1 -> 200 flow_status=in_progress events=['signer_viewed']
+advance sign  s1 -> 200 flow_status=in_progress events=['signer_signed']
+advance sign  s2 -> 200 flow_status=completed events=['signer_signed', 'flow_completed']
+get_flow -> 200 status=completed signers=['signed', 'signed']
+download -> 200 content_type=text/plain; charset=utf-8 sha256_prefix=aa4e844656f9d07d bytes=181
+download contains flow id: True
+callbacks -> 200 count=4 types=['signer_viewed', 'signer_signed', 'signer_signed', 'flow_completed'] status_codes=[200, 200, 200, 200]
+
+dev endpoint with APP_ENV=dev: GET /api/dev/esign/mock/<flow_id>/callbacks -> 200

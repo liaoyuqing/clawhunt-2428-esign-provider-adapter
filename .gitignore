@@ -1,0 +1,31 @@
+# local pytest bootstrap / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.venv/
+venv/
+
+# secrets and local overrides
+.env
+*.pem
+*.key
+
+# sqlite scratch databases
+*.db
+*.sqlite3
+migration_check.db
+
+# coverage
+.coverage
+htmlcov/
+*.egg-info/
+.DS_Store
+
+# internal working files (never published)
+session-id.txt
+REQUIREMENT.md
+REVIEW.md
+REVIEW-ROUND-*.md
+HANDOFF.md
+clean/
