@@ -10,7 +10,7 @@ collecting ... collected 54 items
 
 tests/test_callback_security.py::test_valid_signature_returns_normalised_event PASSED [  1%]
 tests/test_callback_security.py::test_tampered_body_is_rejected PASSED   [  3%]
-tests/test_callback_security.py::test_wrong_secret_is_rejected PASSED    [  5%]
+tests/test_callback_security.py::test_wrong_key_is_rejected PASSED       [  5%]
 tests/test_callback_security.py::test_stale_timestamp_is_rejected_as_replay PASSED [  7%]
 tests/test_callback_security.py::test_missing_headers_are_rejected PASSED [  9%]
 tests/test_callback_security.py::test_signature_is_hmac_sha256_hex PASSED [ 11%]
@@ -63,4 +63,4 @@ tests/test_transport_retry.py::test_status_mapping[504-ESIGN_UNAVAILABLE] PASSED
 tests/test_transport_retry.py::test_auth_failure_is_not_retried PASSED   [ 98%]
 tests/test_transport_retry.py::test_bad_request_is_not_retried PASSED    [100%]
 
-============================= 54 passed in 0.82s ==============================
+============================= 54 passed in 0.68s ==============================

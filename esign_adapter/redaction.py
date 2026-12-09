@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import re
 
+_QUOTED = chr(34)  # double quote, kept out of the regex literals below
+
 # 11-digit mainland mobile numbers, anywhere inside a string.
 MOBILE_PATTERN = r"(1[3-9]\d)(\d{4})(\d{4})"
 _MOBILE = re.compile(r"(?<![0-9A-Za-z])(?:86[-\s]?)?" + MOBILE_PATTERN + r"(?![0-9])")
@@ -15,17 +17,22 @@ _MOBILE = re.compile(r"(?<![0-9A-Za-z])(?:86[-\s]?)?" + MOBILE_PATTERN + r"(?![0
 ID_ANY_PATTERN = r"(?<![0-9A-Za-z])(?:\d{6}\d{8}[0-9Xx]{4}|\d{6}\d{6}\d{3})(?![0-9A-Za-z])"
 _ID_ANY = re.compile(ID_ANY_PATTERN)
 # JSON / form style pairs: "mobile": "...", id_number=..., and similar keys.
-_KV_KEYS = ("mobile|phone|tel|msisdn|id_number|id_card|idcard|id_no|identity_no|"
-            "identity_number|cert_no|certificate_id")
-# The key may be bare, "quoted" or 'quoted'; the value may be bare or "quoted".
-_QUOTED = chr(34)  # double quote, kept out of the regex literals below
-SEP_PATTERN = r"(?:[" + _QUOTED + "']?\s*[:=]\s*[" + _QUOTED + "']?)"
-_QCLS = "[" + _QUOTED + "\']?"  # an optional single or double quote, in regex syntax
-_KV = re.compile(
-    r"(?<![A-Za-z0-9_])((?:" + _KV_KEYS + r")['\"]?\s*[:=]['\"]?|(?:" + _KV_KEYS + r")[ \t]+)"
-    + r"('?[^\\s,;&)\]\"]{4,40}\"?)",
-    re.IGNORECASE,
-)
+_KEYS = ("mobile|phone|tel|msisdn|id_number|id_card|idcard|id_no|identity_no|"
+         "identity_number|cert_no|certificate_id")
+# A value may hold quotes, but never whitespace or a list separator.
+_VALUE_CHARS = r"[^\\s,;&)\\]\\"
+
+def _kv_pattern() -> str:
+    keys = "(?:" + _KEYS + ")"
+    quote = re.escape(_QUOTED)
+    quoted_key = quote + "?(" + keys + ")" + quote
+    bare_key = "(" + keys + ")[ " + re.escape(chr(9)) + "]+"
+    separator = r"\\s*[:=]\\s*"
+    value = quote + "?(" + _VALUE_CHARS + ")" + quote
+    return r"(?<![A-Za-z0-9_])(?:" + quoted_key + "|" + bare_key + ")" + separator + value
+
+_KV = re.compile(_kv_pattern(), re.IGNORECASE)
+
 
 def mask_mobile(value: str) -> str:
     """13812345678 -> 138****5678"""
